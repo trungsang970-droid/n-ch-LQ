@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GAME SUPPORT CENTER</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Arial',sans-serif;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:
+    linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.8)),
+    url("https://images.unsplash.com/photo-1511512578047-dfb367046420");
+    background-size:cover;
+    background-position:center;
+    color:white;
+}
+
+/* Hiệu ứng ánh sáng */
+body::before{
+    content:"";
+    position:absolute;
+    width:400px;
+    height:400px;
+    background:#00ffff;
+    filter:blur(180px);
+    animation:move 6s infinite alternate;
+}
+
+@keyframes move{
+    0%{
+        transform:translate(-200px,-150px);
+    }
+    100%{
+        transform:translate(250px,150px);
+    }
+}
+
+/* Hộp chính */
+.container{
+    position:relative;
+    width:380px;
+    padding:35px;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(15px);
+    border-radius:25px;
+    border:1px solid rgba(255,255,255,.3);
+    box-shadow:
+    0 0 30px #00ffff,
+    inset 0 0 15px rgba(255,255,255,.3);
+    text-align:center;
+    animation:show 1s ease;
+}
+
+@keyframes show{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+    color:#00ffff;
+    text-shadow:
+    0 0 10px #00ffff,
+    0 0 25px #00ffff;
+}
+
+.sub{
+    margin-top:10px;
+    color:#ddd;
+    font-size:14px;
+}
+
+.input-box{
+    margin-top:25px;
+}
+
+input{
+    width:100%;
+    padding:14px;
+    border:none;
+    outline:none;
+    border-radius:15px;
+    font-size:15px;
+    background:rgba(255,255,255,.15);
+    color:white;
+    box-shadow:0 0 10px #00ffff;
+}
+
+input::placeholder{
+    color:#ccc;
+}
+
+/* Nút */
+button{
+    margin-top:20px;
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:15px;
+    cursor:pointer;
+    font-size:16px;
+    font-weight:bold;
+    color:#001;
+    background:#00ffff;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 30px #00ffff;
+}
+
+/* Dòng trạng thái */
+.status{
+    margin-top:20px;
+    color:#00ff66;
+    font-size:13px;
+}
+
+.loading{
+    display:none;
+    margin-top:15px;
+}
+
+.circle{
+    width:15px;
+    height:15px;
+    border:3px solid white;
+    border-top:3px solid #00ffff;
+    border-radius:50%;
+    margin:auto;
+    animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+    100%{
+        transform:rotate(360deg);
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="logo">
+⚔ GAME SUPPORT
+</div>
+
+<div class="sub">
+Trung tâm hỗ trợ người chơi 24/7
+</div>
+
+<div class="input-box">
+<input 
+id="player"
+placeholder="Nhập tên nhân vật">
+</div>
+
+<button onclick="checkPlayer()">
+XÁC MINH TÀI KHOẢN
+</button>
+
+<div class="loading" id="load">
+<div class="circle"></div>
+<p>Đang kiểm tra dữ liệu...</p>
+</div>
+
+<div class="status">
+🟢 Hệ thống đang hoạt động ổn định
+</div>
+
+</div>
+
+
+<script>
+
+function checkPlayer(){
+
+let name =
+document.getElementById("player").value;
+
+if(name==""){
+alert("Vui lòng nhập tên nhân vật!");
+return;
+}
+
+localStorage.setItem("playerName",name);
+
+document.getElementById("load")
+.style.display="block";
+
+
+setTimeout(function(){
+
+document.body.style.opacity="0";
+
+setTimeout(function(){
+
+window.location="support.html";
+
+},500);
+
+},2000);
+
+}
+
+</script>
+
+</body>
+</html>
